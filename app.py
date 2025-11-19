@@ -28,7 +28,7 @@ with center_col:
 
 class_names = ['CNV', 'DME', 'DRUSEN', 'NORMAL']
 MODEL_PATH = "DenseNet121_best_weights.keras"
-GEMINI_API_KEY = "AIzaSyBjWR_RpbW9T6Vp91slyEfM_XnOZ-YDFjM"
+GEMINI_API_KEY = "AIzaSyCo7klHFJ-wG2gyMRx583TzIVuvQAki-0M"
 
 # ====== INIT GEMINI CLIENT ======
 genai.configure(api_key=GEMINI_API_KEY)
@@ -100,7 +100,7 @@ def compute_gradcam(model, img_array, layer_name):
 # ====== GEMINI EXPLAINER ======
 def ask_gemini(diagnosis):
     try:
-        model = genai.GenerativeModel("gemini-1.5-flash")
+        model = genai.GenerativeModel("gemini-2.5-flash")
         response = model.generate_content(
             f"""
 You are a professional ophthalmologist and medical researcher specialized in retinal diseases. Based on the OCT image diagnosis result below:
